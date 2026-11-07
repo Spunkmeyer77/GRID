@@ -118,6 +118,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: TRossSeq-${{ env.VERSION }}-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
