@@ -28,7 +28,7 @@ jobs:
         include:
           - name: macOS
             os: macos-15
-            configure: -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+            configure: -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
           - name: Windows
             os: windows-2022
             configure: ""
@@ -71,6 +71,18 @@ jobs:
           exit $status
 
       # ---- tests / validation ------------------------------------------------------------
+
+      - name: Check minimum macOS (must run on macOS 12)
+        if: runner.os == 'macOS'
+        run: |
+          for f in "build/GRID_artefacts/Release/AU/GRID.component/Contents/MacOS/GRID" \
+                   "build/GRID_artefacts/Release/VST3/GRID.vst3/Contents/MacOS/GRID"; do
+            for a in arm64 x86_64; do
+              m=$(vtool -arch $a -show-build "$f" | awk '/minos/{print $2}')
+              echo "$f [$a]: minimum macOS $m"
+              [ "${m%%.*}" -le 12 ] || { echo "::error::$f ($a) needs macOS $m"; exit 1; }
+            done
+          done
       - name: Run plug-in tests (Linux)
         if: runner.os == 'Linux'
         run: |
