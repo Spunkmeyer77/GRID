@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(TRossSeq VERSION 0.9.4)
+project(GRID VERSION 0.9.5)
 
 # shown in the About window
 string(TIMESTAMP TSEQ_BUILD_DATE "%d %b %Y" UTC)
@@ -34,14 +34,14 @@ option(TSEQ_COPY_PLUGINS "Copy plug-ins to the plug-in folders after building" O
 
 # An instrument with MIDI out: loads on an instrument/MIDI track in every host. Notes go to the
 # host's MIDI out and/or straight to a MIDI port picked in the plug-in.
-juce_add_plugin(TRossSeq
-    COMPANY_NAME "Ticco Ross"
+juce_add_plugin(GRID
+    COMPANY_NAME "Transistor Labs"
     PLUGIN_MANUFACTURER_CODE Tcro
     PLUGIN_CODE TSeq
     FORMATS ${TSEQ_FORMATS}
-    LV2URI "urn:ticcoross:trossseq"
-    PRODUCT_NAME "TRoss Seq"
-    BUNDLE_ID com.ticcoross.trossseq
+    LV2URI "urn:transistorlabs:grid"
+    PRODUCT_NAME "GRID"
+    BUNDLE_ID com.transistorlabs.grid
     IS_SYNTH TRUE
     NEEDS_MIDI_INPUT TRUE
     NEEDS_MIDI_OUTPUT TRUE
@@ -53,21 +53,21 @@ juce_add_plugin(TRossSeq
     COPY_PLUGIN_AFTER_BUILD ${TSEQ_COPY_PLUGINS})
 
 # the manual travels inside the plug-in: the About window's OPEN THE MANUAL opens this copy
-juce_add_binary_data(TRossSeqData SOURCES "docs/TRoss Seq Manual.pdf")
+juce_add_binary_data(GRIDData SOURCES "docs/GRID Manual.pdf" assets/brand/tl_logo_ink.svg)
 
-target_sources(TRossSeq PRIVATE
+target_sources(GRID PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp)
 
-target_compile_definitions(TRossSeq PUBLIC
+target_compile_definitions(GRID PUBLIC
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     TSEQ_BUILD_DATE="${TSEQ_BUILD_DATE}")
 
-target_link_libraries(TRossSeq
+target_link_libraries(GRID
     PRIVATE
-        TRossSeqData
+        GRIDData
         juce::juce_audio_utils
     PUBLIC
         juce::juce_recommended_config_flags
@@ -77,10 +77,10 @@ target_link_libraries(TRossSeq
 # Optional: headless test app (sequencer timing, swing, pattern queueing, recording, learn, state, editor snapshot)
 option(TSEQ_BUILD_TESTS "Build the plugin test app" OFF)
 if(TSEQ_BUILD_TESTS)
-    juce_add_console_app(TRossSeqTest PRODUCT_NAME "TRossSeqTest")
-    target_sources(TRossSeqTest PRIVATE tools/plugin_test.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp)
-    target_compile_definitions(TRossSeqTest PRIVATE
-        JucePlugin_Name="TRoss Seq" JucePlugin_VersionString="${PROJECT_VERSION}" JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+    juce_add_console_app(GRIDTest PRODUCT_NAME "GRIDTest")
+    target_sources(GRIDTest PRIVATE tools/plugin_test.cpp Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+    target_compile_definitions(GRIDTest PRIVATE
+        JucePlugin_Name="GRID" JucePlugin_VersionString="${PROJECT_VERSION}" JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
         TSEQ_BUILD_DATE="${TSEQ_BUILD_DATE}")
-    target_link_libraries(TRossSeqTest PRIVATE TRossSeqData juce::juce_audio_utils juce::juce_recommended_config_flags)
+    target_link_libraries(GRIDTest PRIVATE GRIDData juce::juce_audio_utils juce::juce_recommended_config_flags)
 endif()

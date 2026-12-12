@@ -1,4 +1,4 @@
-// TRoss Seq randomiser: writes drum-like patterns, lane by lane. Each lane gets a role (kick, snare,
+// GRID randomiser: writes drum-like patterns, lane by lane. Each lane gets a role (kick, snare,
 // hat...) from its name or MIDI note, and each role has a step-by-step weight table per style.
 // The accent row is never touched. No JUCE in here, so it can be tested on its own.
 #pragma once

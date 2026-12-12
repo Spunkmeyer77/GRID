@@ -1,4 +1,4 @@
-// TRoss Seq core: pattern memory, the drum-track map (note + channel per row) and the step clock.
+// GRID core: pattern memory, the drum-track map (note + channel per row) and the step clock.
 // No JUCE in here, so it can be tested on its own.
 #pragma once
 #include <algorithm>
@@ -217,7 +217,7 @@ public:
             // UVI Prime 8 / Prime 8+ manual, MIDI mapping (C1 = 36). Software: set its MIDI channel to match
             { "UVI Prime 8", 2, 1, { 36, 38, 41, 45, 39, 42, 46, 49, 37, 43, 0, 47, 0 },
               { "BD", "SD", "LT", "HT", "CP", "CH", "OH", "CY", "RS", "MT", "---", "CB", "---" }, "UVI" },
-            // AudioRealism ADM manual, "Using Note Mode" (MIDI key numbers). Unaccented keys; TRoss Seq's accent
+            // AudioRealism ADM manual, "Using Note Mode" (MIDI key numbers). Unaccented keys; GRID's accent
             // velocity (above 100) plays ADM's accent. PCF = Pattern Controlled Fx trigger (not randomised)
             { "AudioRealism ADM (ADM1X)", 2, 1, { 36, 40, 43, 50, 39, 44, 46, 51, 37, 47, 0, 49, 52 },
               { "BD", "SD", "LT", "HT", "CP", "CH", "OH", "CY", "RS", "MT", "---", "CB", "PCF" }, "AudioRealism" },

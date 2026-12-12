@@ -1225,7 +1225,7 @@ int main (int argc, char** argv)
             juce::MouseEvent e (src, { 20.0f, 20.0f }, juce::ModifierKeys(), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, logo, logo,
                                 juce::Time::getCurrentTime(), { 20.0f, 20.0f }, juce::Time::getCurrentTime(), 1, false);
             logo->mouseUp (e);
-            check (about->isVisible(), "clicking the TRoss SEQ logo opens About");
+            check (about->isVisible(), "clicking the GRID logo opens About");
             check (AboutOverlay::formatAndHost (proc).isNotEmpty(), "About shows the format: " + AboutOverlay::formatAndHost (proc));
             check (about->manualBtn.isVisible() && about->card().contains (about->manualBtn.getBounds().toFloat()), "OPEN THE MANUAL button inside the About card");
             {

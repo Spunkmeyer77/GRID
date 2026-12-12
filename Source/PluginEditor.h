@@ -187,7 +187,7 @@ private:
     juce::Array<juce::MidiDeviceInfo> devices;
 };
 
-// The About window: opens over the panel when you click the TRoss SEQ logo.
+// The About window: opens over the panel when you click the GRID logo.
 // Click anywhere (or press Esc) to close it.
 class AboutOverlay : public juce::Component
 {
@@ -212,7 +212,7 @@ private:
 class LogoButton : public juce::Component, public juce::SettableTooltipClient
 {
 public:
-    LogoButton() { setMouseCursor (juce::MouseCursor::PointingHandCursor); setTooltip ("About TRoss Seq"); }
+    LogoButton() { setMouseCursor (juce::MouseCursor::PointingHandCursor); setTooltip ("About GRID"); }
     void mouseUp (const juce::MouseEvent& e) override { if (onClick && getLocalBounds().contains (e.getPosition())) onClick(); }
     std::function<void()> onClick;
 };

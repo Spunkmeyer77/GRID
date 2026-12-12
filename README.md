@@ -1,9 +1,11 @@
-# TRoss Seq
+# GRID
 
-16-step MIDI drum sequencer for playing drum boxes, hardware and software, plug-ins or standalone apps (AU / VST3 / LV2) by Ticco Ross, 2026.
+16-step MIDI drum sequencer for playing drum boxes, hardware and software, plug-ins or standalone apps (AU / VST3 / LV2) by Transistor Labs, 2026.
+
+Formerly **TRoss Seq**: same plug-in, new name and maker. Projects made with TRoss Seq open with GRID.
 
 Thirteen drum tracks plus an accent row, 12 pattern slots, and each track sends its own MIDI note on its own channel,
-so one TRoss Seq can play one drum box, or several drum boxes at once.
+so one GRID can play one drum box, or several drum boxes at once.
 
 ## Getting the notes to your drum machine
 
@@ -11,23 +13,23 @@ There are two outputs, and you can use either or both:
 
 | Output | How it works | Use it when |
 |---|---|---|
-| **MIDI OUT PORT** | TRoss Seq sends straight to the MIDI port you pick (a USB/DIN MIDI interface, a drum box with USB MIDI, or a software drum box app) | Hardware drum boxes in every DAW, and standalone software drum boxes |
+| **MIDI OUT PORT** | GRID sends straight to the MIDI port you pick (a USB/DIN MIDI interface, a drum box with USB MIDI, or a software drum box app) | Hardware drum boxes in every DAW, and standalone software drum boxes |
 | **HOST OUT** | The notes go to the host's MIDI out, and you route them to the drum box plug-in's track | Software drum box plug-ins: Ableton Live (VST3), Logic 11+, Bitwig, Reaper, Cubase, Studio One... |
 
 If both send to the same drum box, you'll hear every note twice. Turn **HOST OUT** off, or set
 **MIDI OUT PORT** to **NONE**.
 
 **Ableton Live:** use the VST3. Hardware: pick the interface under MIDI OUT PORT. Software plug-in: on a second MIDI track
-set **MIDI From** to the TRoss Seq track, the chooser below to **TRoss Seq**, and Monitor to **In** (Live can't take MIDI out of AU plug-ins).
+set **MIDI From** to the GRID track, the chooser below to **GRID**, and Monitor to **In** (Live can't take MIDI out of AU plug-ins).
 
-**Logic Pro (11+):** on the drum plug-in's track, Track Inspector → **Internal MIDI In** → Instrument Output → the TRoss Seq track, with Input Monitoring on.
+**Logic Pro (11+):** on the drum plug-in's track, Track Inspector → **Internal MIDI In** → Instrument Output → the GRID track, with Input Monitoring on.
 
-**Bitwig Studio:** on the drum plug-in's track, set the note input to the TRoss Seq track (or use a Note Receiver device).
+**Bitwig Studio:** on the drum plug-in's track, set the note input to the GRID track (or use a Note Receiver device).
 
 The manual's chapter 3 has the full steps.
 
 **Windows:** most classic Windows MIDI drivers let only one program use a port at a time. If the port shows
-an error, disable it in your DAW's MIDI settings so TRoss Seq can open it.
+an error, disable it in your DAW's MIDI settings so GRID can open it.
 
 **PORT DELAY** shifts everything sent to the port from −250 to +250 ms, to line the drum box up with your
 DAW's audio. Positive sends it later (start at about the size of your audio buffer); negative sends it
@@ -53,7 +55,7 @@ port, so drum boxes with their own sequencers or tempo-synced effects follow alo
 | S | Click: solo. While any S is lit only the soloed tracks play (even muted ones); light several to hear them together |
 | M | Click: mutes the track. **Shift + hold:** solos the track for as long as you hold the mouse button (it plays even if it's muted, every other track goes quiet). Let go and everything is back as it was; nothing gets toggled |
 | LEARN | Click, then hit a key or pad: the track takes that note and channel |
-| PRESETS | Drum map library: built-in maps (General MIDI; hardware: Behringer RD-6, RD-8, RD-9, Elektron Digitakt II, Korg volca beats, Roland TR-06, TR-08, TR-09, TR-6S, TR-8 / TR-8S, grouped by brand; software: Ableton Drum Rack, UVI Prime 8, AudioRealism ADM), your own saved maps (Save map as…, Save, Rename, Delete, Show maps folder: `Documents/TRoss Seq/Maps`), all lanes on one channel, and save as default. The panel shows the current map and marks it * EDITED after changes |
+| PRESETS | Drum map library: built-in maps (General MIDI; hardware: Behringer RD-6, RD-8, RD-9, Elektron Digitakt II, Korg volca beats, Roland TR-06, TR-08, TR-09, TR-6S, TR-8 / TR-8S, grouped by brand; software: Ableton Drum Rack, UVI Prime 8, AudioRealism ADM), your own saved maps (Save map as…, Save, Rename, Delete, Show maps folder: `Documents/Transistor Labs/GRID/Maps`), all lanes on one channel, and save as default. The panel shows the current map and marks it * EDITED after changes |
 | Step pads | 14 rows (ACCENT + 13 tracks) × 16 steps, in groups of four. Click to toggle, or drag along a row |
 | RUN | Sequencer on/off (MIDI THRU and the name strips still play) |
 | LENGTH | Pattern length, 1–16 steps: drag the red read-out up/down |
@@ -75,14 +77,14 @@ The preset maps follow each maker's published default note assignments. Check th
 or MIDI settings if anything doesn't trigger, and fix any track with LEARN.
 
 Everything (patterns, track names, notes, channels, the MIDI port) is saved with your project. If the saved port
-isn't connected when the project opens, the display says so, and TRoss Seq reconnects to a port with the same name
+isn't connected when the project opens, the display says so, and GRID reconnects to a port with the same name
 when you pick it again.
 
 
 The randomiser recognises each lane by its name (BD, KICK, SNARE, CH, OPEN HAT, TOM, RIM, COWBELL...) and,
 if the name doesn't say, by its General MIDI note. Rename a lane and it's treated as that drum.
 
-The full manual is in `docs/TRoss Seq Manual.pdf`.
+The full manual is in `docs/GRID Manual.pdf`.
 
 ## Build on your Mac (macOS 12+)
 
@@ -96,8 +98,8 @@ The full manual is in `docs/TRoss Seq Manual.pdf`.
    cmake --build build --config Release -j8
    ```
 
-   The plug-ins are copied to `~/Library/Audio/Plug-Ins/Components/TRoss Seq.component` and
-   `~/Library/Audio/Plug-Ins/VST3/TRoss Seq.vst3`.
+   The plug-ins are copied to `~/Library/Audio/Plug-Ins/Components/GRID.component` and
+   `~/Library/Audio/Plug-Ins/VST3/GRID.vst3`.
 4. **Validate the AU (optional):** `auval -v aumu TSeq Tcro`
 
 To build the installer, run `./tools/make_pkg.sh` after the build (signing and notarizing use
@@ -110,17 +112,17 @@ The files appear under the run's **Artifacts** on the **Actions** tab:
 
 | Platform | Files |
 |---|---|
-| macOS | `TRossSeq-<v>-macOS.pkg` (AU + VST3), plus AU and VST3 zips and the manual |
-| Windows | `TRossSeq-<v>-Windows-Setup.exe` (VST3), plus a VST3 zip and the manual |
-| Linux | `TRossSeq-<v>-Linux-x86_64.tar.gz` (VST3 + LV2, with `install.sh`), and the manual |
+| macOS | `GRID-<v>-macOS.pkg` (AU + VST3), plus AU and VST3 zips and the manual |
+| Windows | `GRID-<v>-Windows-Setup.exe` (VST3), plus a VST3 zip and the manual |
+| Linux | `GRID-<v>-Linux-x86_64.tar.gz` (VST3 + LV2, with `install.sh`), and the manual |
 
 **Publishing a release:** raise the version in `CMakeLists.txt`, commit, then `git tag v0.2.0 && git push --tags`.
 
 ## Tests
 
 ```sh
-cmake -B build -DTSEQ_BUILD_TESTS=ON && cmake --build build --target TRossSeqTest
-./build/TRossSeqTest_artefacts/Release/TRossSeqTest out
+cmake -B build -DTSEQ_BUILD_TESTS=ON && cmake --build build --target GRIDTest
+./build/GRIDTest_artefacts/Release/GRIDTest out
 ```
 
 Covers note timing against the host transport, velocity and accent, gate, swing, pattern queueing, LENGTH,

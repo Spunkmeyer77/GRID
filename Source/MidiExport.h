@@ -1,4 +1,4 @@
-// Turns TRoss Seq patterns into standard MIDI files, using each track's note and channel.
+// Turns GRID patterns into standard MIDI files, using each track's note and channel.
 #pragma once
 
 #include <juce_audio_basics/juce_audio_basics.h>
@@ -97,6 +97,6 @@ struct MidiExport
         return out.openedOk() && f.writeTo (out, 0);
     }
 
-    static juce::String fileName (int slot) { return "TRoss Seq Pattern " + juce::String (slot + 1) + ".mid"; }
+    static juce::String fileName (int slot) { return "GRID Pattern " + juce::String (slot + 1) + ".mid"; }
 };
 } // namespace trossseq

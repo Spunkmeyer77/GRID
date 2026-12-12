@@ -6,7 +6,7 @@
 #include "DirectMidiOut.h"
 #include "Randomizer.h"
 
-// TRoss Seq: the TRoss 606 step sequencer on its own, playing external drum machines over MIDI.
+// GRID: the TRoss 606 step sequencer on its own, playing external drum machines over MIDI.
 // Output goes to the host's MIDI out (HOST OUT) and/or straight to a MIDI port (MIDI OUT selector).
 class TrossSeqProcessor : public juce::AudioProcessor, private juce::AsyncUpdater
 {
@@ -117,7 +117,7 @@ public:
     // the map + names + port remembered for new instances
     void saveAsDefault();
 
-    // ---- drum map library (message thread): maps are small files in Documents/TRoss Seq/Maps
+    // ---- drum map library (message thread): maps are small files in Documents/Transistor Labs/GRID/Maps
     static juce::File mapsFolder();
     static inline juce::File mapsFolderOverride;   // tests only
     static juce::StringArray listMaps();           // saved map names, sorted

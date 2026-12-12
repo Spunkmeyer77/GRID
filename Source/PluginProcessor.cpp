@@ -99,9 +99,9 @@ TrossSeqProcessor::~TrossSeqProcessor()
 juce::PropertiesFile::Options TrossSeqProcessor::settingsOptions()
 {
     juce::PropertiesFile::Options o;
-    o.applicationName = "TRoss Seq";
+    o.applicationName = "GRID";
     o.filenameSuffix = ".settings";
-    o.folderName = "Ticco Ross";
+    o.folderName = "Transistor Labs";
     o.osxLibrarySubFolder = "Application Support";
     o.commonToAllUsers = false;
     return o;
@@ -152,7 +152,15 @@ void TrossSeqProcessor::applyPreset (int i)
 juce::File TrossSeqProcessor::mapsFolder()
 {
     if (mapsFolderOverride != juce::File()) return mapsFolderOverride;
-    return juce::File::getSpecialLocation (juce::File::userDocumentsDirectory).getChildFile ("TRoss Seq").getChildFile ("Maps");
+    const auto docs = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory);
+    const auto dir = docs.getChildFile ("Transistor Labs").getChildFile ("GRID").getChildFile ("Maps");
+
+    // maps saved before the rename (Documents/TRoss Seq/Maps) are copied across once
+    const auto old = docs.getChildFile ("TRoss Seq").getChildFile ("Maps");
+    if (! dir.isDirectory() && old.isDirectory() && dir.createDirectory())
+        for (auto& f : old.findChildFiles (juce::File::findFiles, false, "*.tsmap"))
+            f.copyFileTo (dir.getChildFile (f.getFileName()));
+    return dir;
 }
 
 juce::File TrossSeqProcessor::mapFile (const juce::String& name)

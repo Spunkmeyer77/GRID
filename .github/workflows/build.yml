@@ -1,7 +1,7 @@
-# Builds TRoss Seq on macOS, Windows and Linux.
+# Builds GRID on macOS, Windows and Linux.
 # - every push / pull request: builds + installers, downloadable under the run's "Artifacts"
 # - pushing a tag like v0.1.0: also publishes a GitHub Release with all installers attached
-name: Build TRoss Seq
+name: Build GRID
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Read version
-        run: echo "VERSION=$(sed -nE 's/^project\(TRossSeq VERSION ([0-9.]+)\).*/\1/p' CMakeLists.txt)" >> "$GITHUB_ENV"
+        run: echo "VERSION=$(sed -nE 's/^project\(GRID VERSION ([0-9.]+)\).*/\1/p' CMakeLists.txt)" >> "$GITHUB_ENV"
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
@@ -70,14 +70,14 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           mkdir -p test-out
-          xvfb-run -a build/TRossSeqTest_artefacts/Release/TRossSeqTest test-out
+          xvfb-run -a build/GRIDTest_artefacts/Release/GRIDTest test-out
 
       - name: Validate Audio Unit (macOS)
         if: runner.os == 'macOS'
         continue-on-error: true
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "build/TRossSeq_artefacts/Release/AU/TRoss Seq.component" ~/Library/Audio/Plug-Ins/Components/
+          cp -R "build/GRID_artefacts/Release/AU/GRID.component" ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar 2>/dev/null || true
           auval -v aumu TSeq Tcro
 
@@ -87,10 +87,10 @@ jobs:
         run: |
           chmod +x tools/make_pkg.sh
           ./tools/make_pkg.sh
-          mv "dist/TRossSeq-$VERSION.pkg" "dist/TRossSeq-$VERSION-macOS.pkg"
-          cd build/TRossSeq_artefacts/Release
-          ditto -c -k --keepParent "AU/TRoss Seq.component" "$GITHUB_WORKSPACE/dist/TRossSeq-$VERSION-macOS-AU.zip"
-          ditto -c -k --keepParent "VST3/TRoss Seq.vst3" "$GITHUB_WORKSPACE/dist/TRossSeq-$VERSION-macOS-VST3.zip"
+          mv "dist/GRID-$VERSION.pkg" "dist/GRID-$VERSION-macOS.pkg"
+          cd build/GRID_artefacts/Release
+          ditto -c -k --keepParent "AU/GRID.component" "$GITHUB_WORKSPACE/dist/GRID-$VERSION-macOS-AU.zip"
+          ditto -c -k --keepParent "VST3/GRID.vst3" "$GITHUB_WORKSPACE/dist/GRID-$VERSION-macOS-VST3.zip"
 
       - name: Package (Windows)
         if: runner.os == 'Windows'
@@ -98,14 +98,14 @@ jobs:
         run: |
           $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
-          & $iscc "/DAppVersion=$env:VERSION" "installer\windows\TRossSeq.iss" 2>&1 | Tee-Object -FilePath iscc.log
+          & $iscc "/DAppVersion=$env:VERSION" "installer\windows\GRID.iss" 2>&1 | Tee-Object -FilePath iscc.log
           if ($LASTEXITCODE -ne 0) {
             "## Inno Setup errors" | Out-File -Append $env:GITHUB_STEP_SUMMARY
             Get-Content iscc.log -Tail 30 | ForEach-Object { "::error::$_" }
             exit $LASTEXITCODE
           }
-          Compress-Archive -Path "build\TRossSeq_artefacts\Release\VST3\TRoss Seq.vst3" `
-                           -DestinationPath "dist\TRossSeq-$env:VERSION-Windows-VST3.zip"
+          Compress-Archive -Path "build\GRID_artefacts\Release\VST3\GRID.vst3" `
+                           -DestinationPath "dist\GRID-$env:VERSION-Windows-VST3.zip"
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
@@ -114,12 +114,12 @@ jobs:
           ./tools/package_linux.sh
 
       - name: Add the manual
-        run: cp "docs/TRoss Seq Manual.pdf" dist/
+        run: cp "docs/GRID Manual.pdf" dist/
 
       - uses: actions/upload-artifact@v4
         with:
           retention-days: 3
-          name: TRossSeq-${{ env.VERSION }}-${{ matrix.name }}
+          name: GRID-${{ env.VERSION }}-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
 

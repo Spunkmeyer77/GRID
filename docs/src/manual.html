@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TRoss Seq Manual</title>
+<title>GRID Manual</title>
 <style>
   @page { size: A4; margin: 18mm 17mm 20mm 17mm; }
   @page :first { margin: 0; }
@@ -18,7 +18,12 @@
   .cover { height: 297mm; width: 210mm; position: relative; background: var(--dark); color: #eee; page-break-after: always; overflow: hidden; }
   .cover .top { background: linear-gradient(#dcdcd7, #b9b9b3); padding: 30mm 18mm 14mm; color: var(--ink); border-bottom: 3mm solid var(--orange); }
   .cover h1 { font-size: 46pt; margin: 0; letter-spacing: -1px; font-weight: 800; line-height: 1; }
-  .cover h1 span { color: var(--orange); }
+  .cover h1 { display: flex; align-items: center; }
+  .cover h1 .mark { display: inline-grid; grid-template-columns: 13pt 13pt; gap: 3.5pt; margin-right: 10pt; }
+  .cover h1 .mark i { width: 13pt; height: 13pt; border-radius: 2pt; background: var(--ink); display: block; }
+  .cover h1 .mark i.on { background: var(--orange); }
+  .cover .brand { position: absolute; top: 14mm; right: 18mm; }
+  .cover .brand img { height: 9mm; }
   .cover .sub { letter-spacing: 4px; font-size: 10pt; margin-top: 4mm; color: #3a3a3a; }
   .cover .shot { margin: 16mm 12mm 0; }
   .cover .shot img { width: 100%; border-radius: 2mm; box-shadow: 0 2mm 6mm rgba(0,0,0,.6); }
@@ -29,7 +34,7 @@
   h2 .n { color: var(--orange); margin-right: 2.5mm; }
   h3 { font-size: 11pt; margin: 6mm 0 1.5mm; page-break-after: avoid; }
   section { page-break-before: always; }
-  section.flow { page-break-before: auto; margin-top: 10mm; }
+  section.flow { page-break-before: auto; margin-top: 10mm; break-inside: avoid; }
   p { margin: 0 0 2.6mm; }
   ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
   li { margin-bottom: 1.2mm; }
@@ -80,18 +85,19 @@
 <!-- ============================================================ cover -->
 <div class="cover">
   <div class="top">
-    <h1>TRoss <span>SEQ</span></h1>
+    <div class="brand"><img src="tl_logo_ink.svg" alt="Transistor Labs"></div>
+    <h1><span class="mark"><i class="on"></i><i></i><i></i><i class="on"></i></span>GRID</h1>
     <div class="sub">16-STEP MIDI DRUM SEQUENCER &nbsp;·&nbsp; USER MANUAL</div>
   </div>
-  <div class="shot"><img src="panel.png" alt="TRoss Seq panel"></div>
-  <div class="meta"><span><b>Version 0.9.4</b> &nbsp;·&nbsp; AU / VST3</span><span>Ticco Ross · 2026</span></div>
+  <div class="shot"><img src="panel.png" alt="GRID panel"></div>
+  <div class="meta"><span><b>Version 0.9.5</b> &nbsp;·&nbsp; AU / VST3</span><span>Transistor Labs · 2026</span></div>
 </div>
 
 <!-- ============================================================ contents -->
 <section style="page-break-before: auto">
   <h2>Contents</h2>
   <div class="toc">
-    <div><span>1</span><span>What TRoss Seq does</span></div>
+    <div><span>1</span><span>What GRID does</span></div>
     <div><span>2</span><span>Installing</span></div>
     <div><span>3</span><span>Setting up in Live, Logic and Bitwig</span></div>
     <div><span>4</span><span>The panel at a glance</span></div>
@@ -110,41 +116,51 @@
   </div>
 
   <section class="flow">
-    <h2><span class="n">1</span>What TRoss Seq does</h2>
-    <p class="lead">TRoss Seq is a 16-step drum sequencer that plays your drum boxes over MIDI, locked to your DAW's tempo: hardware drum boxes, and software drum boxes, whether they're plug-ins in your DAW or apps running on their own.</p>
+    <h2><span class="n">1</span>What GRID does</h2>
+    <p class="lead">GRID is a 16-step drum sequencer that plays your drum boxes over MIDI, locked to your DAW's tempo: hardware drum boxes, and software drum boxes, whether they're plug-ins in your DAW or apps running on their own.</p>
     <ul>
       <li><b>13 drum lanes plus an accent row</b>, 16 steps each, programmed on lit step pads.</li>
-      <li><b>Every lane sends its own MIDI note on its own channel</b>, so one TRoss Seq can play one drum box or several at once, hardware or software.</li>
+      <li><b>Every lane sends its own MIDI note on its own channel</b>, so one GRID can play one drum box or several at once, hardware or software.</li>
       <li><b>12 pattern slots</b>. A new slot always waits for the current pattern to finish, so changes land on the bar. <b>Chain</b> them (up to 32 steps), locked to the song position.</li>
       <li><b>A drum-aware randomiser</b> that writes patterns the way each drum is usually played, with styles, density, lane locks, variations, fills and undo.</li>
       <li><b>Two ways out</b>: straight to a MIDI port on your computer, or to your DAW's MIDI routing.</li>
       <li><b>Flams, drags and ruffs</b> on any step (<span class="mod">Shift</span>-click, right-click to edit), and a <b>drum map library</b> to keep one map per drum box, with built-in maps for hardware and software drum boxes.</li>
       <li>Swing, gate, accent velocity, MIDI clock out, MIDI learn, keyboard recording and MIDI file export.</li>
     </ul>
-    <p>TRoss Seq makes no sound of its own. It is an instrument plug-in that outputs MIDI, which is why it loads on a MIDI or instrument track.</p>
+    <p>GRID makes no sound of its own. It is an instrument plug-in that outputs MIDI, which is why it loads on a MIDI or instrument track.</p>
   </section>
 </section>
 
 <!-- ============================================================ install -->
 <section>
   <h2><span class="n">2</span>Installing</h2>
+  <h3>System requirements</h3>
+  <table>
+    <tr><td>macOS</td><td>macOS 10.13 or later (Monterey, Ventura, Sonoma, Sequoia and later included), Apple silicon or Intel. Audio Unit and VST3.</td></tr>
+    <tr><td>Windows</td><td>Windows 10 or 11, 64-bit. VST3.</td></tr>
+    <tr><td>Linux</td><td>64-bit x86 Linux. VST3 and LV2.</td></tr>
+    <tr><td>Host</td><td>A DAW that loads instrument plug-ins with MIDI out (Ableton Live, Logic Pro, Bitwig Studio, Reaper, Cubase...). GRID runs only inside a DAW.</td></tr>
+    <tr><td>Drum box</td><td>Any drum machine or drum plug-in that plays from MIDI notes; for hardware, a MIDI interface or USB MIDI.</td></tr>
+  </table>
+
   <h3>macOS</h3>
   <ol class="steps">
-    <li>Open <b>TRossSeq-0.9.4-macOS.pkg</b> (the manual is in the same download).</li>
+    <li>Open <b>GRID-0.9.5-macOS.pkg</b> (the manual is in the same download).</li>
     <li>The installer isn't signed, so the first time macOS blocks it. Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>, then open the .pkg again.</li>
     <li>Follow the installer. It puts the Audio Unit in <code>/Library/Audio/Plug-Ins/Components</code> and the VST3 in <code>/Library/Audio/Plug-Ins/VST3</code>. Click <b>Customize</b> to install only one of them.</li>
     <li>In Ableton Live, open <b>Settings → Plug-Ins</b>, check that Audio Units (and/or VST3) are switched on, then hold <span class="mod">Option</span> and click <b>Rescan</b>.</li>
   </ol>
-  <p>Logic and other Audio Unit hosts find it under <b>AU Instruments → Ticco Ross</b>; Live and Bitwig under <b>VST3 → Ticco Ross</b>. Section 3 has the setup for each.</p>
+  <p>Logic and other Audio Unit hosts find it under <b>AU Instruments → Transistor Labs</b>; Live and Bitwig under <b>VST3 → Transistor Labs</b>. Section 3 has the setup for each.</p>
 
   <h3>Windows</h3>
-  <p>Run <b>TRossSeq-0.9.4-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info → Run anyway</b>. The VST3 goes to <code>C:\Program Files\Common Files\VST3</code>. Rescan plug-ins in your DAW.</p>
+  <p>Run <b>GRID-0.9.5-Windows-Setup.exe</b>. If SmartScreen appears, click <b>More info → Run anyway</b>. The VST3 goes to <code>C:\Program Files\Common Files\VST3</code>. Rescan plug-ins in your DAW.</p>
 
   <h3>Linux</h3>
   <p>Unpack the <code>.tar.gz</code> and run <code>./install.sh</code>. It copies the VST3 to <code>~/.vst3</code> and the LV2 to <code>~/.lv2</code>, with no root needed. <code>./uninstall.sh</code> removes them.</p>
 
   <h3>Updating</h3>
   <p>Install the new version over the old one, then rescan. Your projects keep their patterns and settings. The version number is shown at the top right of the panel.</p>
+  <p><b>Coming from TRoss Seq?</b> GRID is the same plug-in under its new name and maker, Transistor Labs. The installer removes the old TRoss Seq plug-in, projects that used it open with GRID, and your saved drum maps are copied to the new maps folder the first time you open PRESETS. Linux LV2 hosts may need GRID added to older projects again.</p>
 
   <section class="flow">
     <h2><span class="n">3</span>Setting up in Live, Logic and Bitwig</h2>
@@ -155,44 +171,44 @@
       <tr><td>Software plug-in</td><td><b>HOST OUT</b> → routed by the DAW to the plug-in's track</td><td>Stays inside the DAW, nothing extra to set up.</td></tr>
       <tr><td>Software app (standalone)</td><td><b>MIDI OUT PORT</b> → the app's MIDI input, or a virtual MIDI port</td><td>The app runs outside the DAW, so it needs a MIDI port (section 6).</td></tr>
     </table>
-    <p>In every DAW: open <span class="key">PRESETS</span> and pick the map for your drum box (or set each lane's NOTE and CH, section 6), then press play in the DAW. TRoss Seq follows its tempo, start, stop and loops. Use one route per drum box: with both MIDI OUT PORT and HOST OUT reaching the same box, every note plays twice.</p>
+    <p>In every DAW: open <span class="key">PRESETS</span> and pick the map for your drum box (or set each lane's NOTE and CH, section 6), then press play in the DAW. GRID follows its tempo, start, stop and loops. Use one route per drum box: with both MIDI OUT PORT and HOST OUT reaching the same box, every note plays twice.</p>
 
     <h3>Ableton Live</h3>
-    <p>Use the <b>VST3</b> version: <b>Plug-Ins → VST3 → Ticco Ross → TRoss Seq</b>. Live can't take MIDI out of AU plug-ins, so the AU version only works with MIDI OUT PORT.</p>
+    <p>Use the <b>VST3</b> version: <b>Plug-Ins → VST3 → Transistor Labs → GRID</b>. Live can't take MIDI out of AU plug-ins, so the AU version only works with MIDI OUT PORT.</p>
     <p><b>Hardware drum box</b></p>
     <ol class="steps">
-      <li>Create a <b>MIDI track</b> and drop TRoss Seq on it.</li>
+      <li>Create a <b>MIDI track</b> and drop GRID on it.</li>
       <li>Under <b>MIDI OUT PORT</b>, pick your interface or drum box. The line underneath should read <span style="color:#3f8f3a;font-weight:700;font-size:8pt">CONNECTED</span>.</li>
     </ol>
     <p><b>Software drum box (plug-in)</b></p>
     <ol class="steps">
-      <li>Put TRoss Seq (VST3) on a MIDI track. Set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
+      <li>Put GRID (VST3) on a MIDI track. Set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
       <li>Put the drum plug-in on a second MIDI track.</li>
-      <li>On that second track, set <b>MIDI From</b> to the TRoss Seq track, set the chooser below it to <b>TRoss Seq</b>, and set Monitor to <b>In</b>.</li>
+      <li>On that second track, set <b>MIDI From</b> to the GRID track, set the chooser below it to <b>GRID</b>, and set Monitor to <b>In</b>.</li>
     </ol>
-    <p class="dim" style="font-size:8.5pt">Live merges all MIDI channels into one when it routes between tracks. That's fine for one drum plug-in; to play several plug-ins on different channels, use one TRoss Seq per plug-in.</p>
-    <p>To play or record from your keyboard, arm the TRoss Seq track (or set its monitor to <b>In</b>).</p>
+    <p class="dim" style="font-size:8.5pt">Live merges all MIDI channels into one when it routes between tracks. That's fine for one drum plug-in; to play several plug-ins on different channels, use one GRID per plug-in.</p>
+    <p>To play or record from your keyboard, arm the GRID track (or set its monitor to <b>In</b>).</p>
 
     <h3>Logic Pro</h3>
-    <p>Logic uses the <b>Audio Unit</b>. On a <b>Software Instrument</b> track, click the Instrument slot → <b>AU Instruments → Ticco Ross → TRoss Seq</b>. If it doesn't appear, open <b>Logic Pro → Settings → Plug-in Manager</b> and rescan it.</p>
+    <p>Logic uses the <b>Audio Unit</b>. On a <b>Software Instrument</b> track, click the Instrument slot → <b>AU Instruments → Transistor Labs → GRID</b>. If it doesn't appear, open <b>Logic Pro → Settings → Plug-in Manager</b> and rescan it.</p>
     <p><b>Hardware drum box:</b> under <b>MIDI OUT PORT</b>, pick your interface or drum box.</p>
     <p><b>Software drum box (plug-in), Logic 11 or later</b></p>
     <ol class="steps">
-      <li>On the TRoss Seq track, set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
+      <li>On the GRID track, set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
       <li>Create a second Software Instrument track with the drum plug-in.</li>
-      <li>In that track's <b>Track Inspector</b>, set <b>Internal MIDI In</b> to <b>Instrument Output</b> and pick the TRoss Seq track as the source. Set <b>MIDI In Channel</b> to the lanes' channel (or All).</li>
+      <li>In that track's <b>Track Inspector</b>, set <b>Internal MIDI In</b> to <b>Instrument Output</b> and pick the GRID track as the source. Set <b>MIDI In Channel</b> to the lanes' channel (or All).</li>
       <li>Turn on <b>Input Monitoring</b> on that track and press play.</li>
     </ol>
-    <p class="dim" style="font-size:8.5pt">Logic 10 and earlier can't route MIDI out of an instrument plug-in. There, send TRoss Seq to a virtual MIDI port (section 6), keep the drum plug-in's track selected, and switch TRoss Seq's MIDI THRU off so the notes don't loop back into it.</p>
+    <p class="dim" style="font-size:8.5pt">Logic 10 and earlier can't route MIDI out of an instrument plug-in. There, send GRID to a virtual MIDI port (section 6), keep the drum plug-in's track selected, and switch GRID's MIDI THRU off so the notes don't loop back into it.</p>
 
     <h3>Bitwig Studio</h3>
-    <p>Bitwig uses the <b>VST3</b> (also on Linux). Drag <b>TRoss Seq</b> from the browser's plug-ins (Ticco Ross) onto an <b>Instrument track</b>.</p>
+    <p>Bitwig uses the <b>VST3</b> (also on Linux). Drag <b>GRID</b> from the browser's plug-ins (Transistor Labs) onto an <b>Instrument track</b>.</p>
     <p><b>Hardware drum box:</b> under <b>MIDI OUT PORT</b>, pick your interface or drum box.</p>
     <p><b>Software drum box (plug-in)</b></p>
     <ol class="steps">
-      <li>On the TRoss Seq track, set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
+      <li>On the GRID track, set MIDI OUT PORT to <b>NONE</b> and leave <b>HOST OUT</b> on.</li>
       <li>Create a second Instrument track with the drum plug-in.</li>
-      <li>In that track's input (the I/O section), pick the TRoss Seq track as its note source, and set the accepted channel to the lanes' channel (or all). Or add a <b>Note Receiver</b> device before the plug-in with the TRoss Seq track as its source.</li>
+      <li>In that track's input (the I/O section), pick the GRID track as its note source, and set the accepted channel to the lanes' channel (or all). Or add a <b>Note Receiver</b> device before the plug-in with the GRID track as its source.</li>
       <li>If you hear nothing, arm the track or switch its monitoring on.</li>
     </ol>
   </section>
@@ -201,17 +217,17 @@
 <!-- ============================================================ panel -->
 <section>
   <h2><span class="n">4</span>The panel at a glance</h2>
-  <figure><img src="panel.png" alt="TRoss Seq panel"><figcaption>TRoss Seq 0.9.4. The window can be resized from its bottom-right corner.</figcaption></figure>
+  <figure><img src="panel.png" alt="GRID panel"><figcaption>GRID 0.9.5. The window can be resized from its bottom-right corner.</figcaption></figure>
   <div class="areas">
     <div class="area"><h4><span>A</span>Feel</h4><p>VELOCITY, ACCENT, GATE, SWING, FLAM and FLAM LVL knobs (section 11). Turn a knob to see its value; double-click resets it.</p></div>
     <div class="area"><h4><span>B</span>MIDI output</h4><p>MIDI OUT PORT selector and status line, HOST OUT, CLOCK OUT, MIDI THRU and PORT DELAY (section 5).</p></div>
     <div class="area"><h4><span>C</span>Drum map</h4><p>PRESETS: built-in maps and your own saved maps. The line below shows the current map, with <b>* EDITED</b> when it has changed (section 6).</p></div>
-    <div class="area"><h4><span>D</span>Display</h4><p>Shows the playing pattern and what's queued next. In a DAW TRoss Seq follows the host's transport and tempo. Under it, <b>STEPS</b> and <b>LOCKS</b> switch the sequencer zone between the step grid and the parameter locks page (section 8).</p></div>
+    <div class="area"><h4><span>D</span>Display</h4><p>Shows the playing pattern and what's queued next. In a DAW GRID follows the host's transport and tempo. Under it, <b>STEPS</b> and <b>LOCKS</b> switch the sequencer zone between the step grid and the parameter locks page (section 8).</p></div>
     <div class="area"><h4><span>E</span>Lanes</h4><p>Name strips (play, rename, lock), step pads, and per lane NOTE, CH, M (mute), S (solo) and LEARN.</p></div>
     <div class="area"><h4><span>F</span>Patterns &amp; transport</h4><p>12 pattern buttons, LENGTH, RUN, CLEAR, REC and EXPORT MIDI.</p></div>
     <div class="area"><h4><span>G</span>Randomiser</h4><p>DENSITY, RANDOM STYLE, and the RANDOM, FILL and UNDO keys (section 12).</p></div>
-    <div class="area"><h4><span>I</span>About</h4><p>Click the <b>TRoss SEQ</b> logo for the About window: version, build date, which format and DAW it's running in, a quick reference of all mouse and key shortcuts, the contact address (<b>ticcoross@gmail.com</b>; click it to write an e-mail), credits, and an <b>OPEN THE MANUAL</b> button that opens this manual. The manual comes inside the plug-in, so it works offline and always matches the version you have. Click anywhere else (or press Esc) to close it.</p></div>
-    <div class="area"><h4><span>H</span>HELP</h4><p>Top right. Switches the tips that pop up when you hover a control on or off. Remembered for every copy of TRoss Seq.</p></div>
+    <div class="area"><h4><span>I</span>About</h4><p>Click the <b>GRID</b> logo for the About window: version, build date, which format and DAW it's running in, a quick reference of all mouse and key shortcuts, the contact address (<b>ticcoross@gmail.com</b>; click it to write an e-mail), credits, and an <b>OPEN THE MANUAL</b> button that opens this manual. The manual comes inside the plug-in, so it works offline and always matches the version you have. Click anywhere else (or press Esc) to close it.</p></div>
+    <div class="area"><h4><span>H</span>HELP</h4><p>Top right. Switches the tips that pop up when you hover a control on or off. Remembered for every copy of GRID.</p></div>
   </div>
 
   <h3>Display messages</h3>
@@ -230,7 +246,7 @@
   <p>There are two outputs. Use one or both, but don't send both to the same drum box, or every note plays twice.</p>
   <table>
     <tr><th>Output</th><th>How it works</th><th>Use it in</th></tr>
-    <tr><td>MIDI OUT PORT</td><td>TRoss Seq sends straight to the port you pick: a MIDI interface, or a drum box with USB MIDI. It has its own high-priority timing, so notes don't jitter with the DAW's buffer.</td><td>Every DAW. The way to go for hardware drum boxes.</td></tr>
+    <tr><td>MIDI OUT PORT</td><td>GRID sends straight to the port you pick: a MIDI interface, or a drum box with USB MIDI. It has its own high-priority timing, so notes don't jitter with the DAW's buffer.</td><td>Every DAW. The way to go for hardware drum boxes.</td></tr>
     <tr><td>HOST OUT</td><td>The notes go to the DAW's MIDI output for the plug-in, and you route them from there.</td><td>Software drum box plug-ins: Live (VST3 version), Logic 11 or later, Bitwig, Reaper, Cubase, Studio One… (section 3).</td></tr>
   </table>
 
@@ -247,7 +263,7 @@
   <p>Lines the drum box up with the audio coming out of your DAW, from −250 to +250 ms. The knob sits at 0 (no shift); double-click it to go back there.</p>
   <ul>
     <li><b>Positive (turn right):</b> everything sent to the port goes out later. Use it when the drum box plays <i>ahead</i> of the DAW's audio, which is the usual case, because the DAW's own sound is delayed by its audio buffer. Start at about your buffer size (in ms).</li>
-    <li><b>Negative (turn left):</b> everything sent to the port goes out earlier. Use it when the drum box is <i>late</i>, for example a slow USB or MIDI interface, a drum box that reacts slowly, or a software drum box whose audio comes back through a long chain. TRoss Seq runs that much ahead of the song for the port, so the hits still land on the beat.</li>
+    <li><b>Negative (turn left):</b> everything sent to the port goes out earlier. Use it when the drum box is <i>late</i>, for example a slow USB or MIDI interface, a drum box that reacts slowly, or a software drum box whose audio comes back through a long chain. GRID runs that much ahead of the song for the port, so the hits still land on the beat.</li>
   </ul>
   <p>Adjust by ear against a sound in the DAW. PORT DELAY only moves the MIDI OUT PORT (notes and MIDI clock). HOST OUT always stays exactly on the grid, and MIDI THRU and clicks on the name strips are never moved.</p>
   <p class="note">With a negative delay, the very first step after pressing play can't be sent before you pressed play, so it goes out right away. Over loops, every step is still sent once, and only once.</p>
@@ -256,7 +272,7 @@
   <p>Sends MIDI clock (24 ticks per quarter note), Start, Stop, Continue and Song Position to the port. Switch it on if your drum box has tempo-synced effects or its own sequencer that should follow along, and set the drum box to sync to external / MIDI clock. Clock goes to the port only.</p>
 
   <h3>MIDI THRU</h3>
-  <p>Passes the MIDI coming into the track (your keyboard or pads) through to the outputs, so you can play the drum box live through TRoss Seq. In Live, arm the track (or set its monitor to <b>In</b>) so your keyboard reaches the plug-in.</p>
+  <p>Passes the MIDI coming into the track (your keyboard or pads) through to the outputs, so you can play the drum box live through GRID. In Live, arm the track (or set its monitor to <b>In</b>) so your keyboard reaches the plug-in.</p>
 </section>
 
 <!-- ============================================================ tracks -->
@@ -282,25 +298,25 @@
     <tr><td>Save "<i>name</i>"</td><td>Overwrites the current saved map with your changes (only when it's one of your maps and it's edited).</td></tr>
     <tr><td>Save map as…</td><td>Saves the current lanes under a new name. If the name exists, you're asked before it's replaced.</td></tr>
     <tr><td>Rename map / Delete map</td><td>Pick a map from the list. Deleted maps go to the bin / trash.</td></tr>
-    <tr><td>Show maps folder</td><td>Opens <code>Documents/TRoss Seq/Maps</code>. Each map is one <code>.tsmap</code> file: copy them to back up, or to use on another computer.</td></tr>
+    <tr><td>Show maps folder</td><td>Opens <code>Documents/Transistor Labs/GRID/Maps</code>. Each map is one <code>.tsmap</code> file: copy them to back up, or to use on another computer.</td></tr>
     <tr><td>All lanes on channel…</td><td>Moves every lane to one channel.</td></tr>
-    <tr><td>Save map + MIDI port as default</td><td>New copies of TRoss Seq start with the current map and port.</td></tr>
+    <tr><td>Save map + MIDI port as default</td><td>New copies of GRID start with the current map and port.</td></tr>
   </table>
   <div class="note"><b>Check your drum box.</b> The preset maps follow each maker's published default notes. If a sound doesn't trigger, look up its note in the drum box's manual or MIDI settings and fix that lane with LEARN or the NOTE read-out.</div>
 
   <h3>Playing a software drum box</h3>
   <p><b>Plug-ins</b> running in your DAW: see section 3 for Live, Logic and Bitwig.</p>
-  <p><b>Standalone apps</b> (a software drum box running on its own, outside the DAW): pick the app's MIDI input under <b>MIDI OUT PORT</b> if it creates one. If it doesn't, use a virtual MIDI port and set the app to listen to it. TRoss Seq still follows your DAW's tempo. To make a virtual port on a Mac:</p>
+  <p><b>Standalone apps</b> (a software drum box running on its own, outside the DAW): pick the app's MIDI input under <b>MIDI OUT PORT</b> if it creates one. If it doesn't, use a virtual MIDI port and set the app to listen to it. GRID still follows your DAW's tempo. To make a virtual port on a Mac:</p>
   <ol class="steps">
     <li>Open <b>Audio MIDI Setup</b> → Window → Show MIDI Studio, double-click <b>IAC Driver</b> and tick <b>Device is online</b>.</li>
-    <li>In TRoss Seq, set <b>MIDI OUT PORT</b> to <b>IAC Driver Bus 1</b> and pick the software's map in PRESETS.</li>
+    <li>In GRID, set <b>MIDI OUT PORT</b> to <b>IAC Driver Bus 1</b> and pick the software's map in PRESETS.</li>
     <li>In the app, choose <b>IAC Driver Bus 1</b> as its MIDI input.</li>
     <li>Make sure the app listens on the channel the lanes send on (CH), or on all channels.</li>
   </ol>
-  <p>On Windows, use a virtual MIDI port such as loopMIDI the same way. If your DAW also listens to that virtual port, switch it off as an input there, so the notes don't loop back into TRoss Seq.</p>
+  <p>On Windows, use a virtual MIDI port such as loopMIDI the same way. If your DAW also listens to that virtual port, switch it off as an input there, so the notes don't loop back into GRID.</p>
 
   <h3>Using several drum boxes</h3>
-  <p>Give each drum box its own MIDI channel and set the lanes' CH to match: for example lanes 1–8 on channel 10 for one box, lanes 9–13 on channel 11 for another. Both boxes can sit on the same MIDI port (daisy-chained through MIDI THRU) or you can use two TRoss Seq instances with a port each.</p>
+  <p>Give each drum box its own MIDI channel and set the lanes' CH to match: for example lanes 1–8 on channel 10 for one box, lanes 9–13 on channel 11 for another. Both boxes can sit on the same MIDI port (daisy-chained through MIDI THRU) or you can use two GRID instances with a port each.</p>
 
   <section class="flow">
     <h2><span class="n">7</span>Mute, solo and stutter</h2>
@@ -312,7 +328,7 @@
     </table>
     <p>Mutes and solos can be automated in your DAW (<i>Track 1 Mute</i> … <i>Track 13 Mute</i>, <i>Track 1 Solo</i> … <i>Track 13 Solo</i>) and are saved with the project. They don't affect clicks on the name strips or MIDI THRU.</p>
     <h3>STUTTER (beat repeat)</h3>
-    <p>A live effect at the top of the panel, next to the TRoss SEQ name. <b>Hold STUTTER</b> and the slice of the pattern you're on plays over and over. <b>Let go</b> and TRoss Seq is straight back where the song is: the song keeps running underneath, so you never fall out of time with the DAW.</p>
+    <p>A live effect at the top of the panel, next to the GRID name. <b>Hold STUTTER</b> and the slice of the pattern you're on plays over and over. <b>Let go</b> and GRID is straight back where the song is: the song keeps running underneath, so you never fall out of time with the DAW.</p>
     <table>
       <tr><th>Control</th><th>What it does</th></tr>
       <tr><td><b>STUTTER</b></td><td>Hold with the mouse: the effect is on while you hold it (the LED lights). Nothing in the pattern changes.</td></tr>
@@ -368,7 +384,7 @@
     <tr><td><span class="key">RUN</span></td><td>Sequencer on/off. With RUN off, the steps still advance but send nothing; MIDI THRU and the name strips keep working.</td></tr>
     <tr><td><span class="key">CLEAR</span></td><td>Clears the pattern that's playing, accent row included. UNDO brings it back.</td></tr>
   </table>
-  <p>TRoss Seq always follows the DAW: it starts, stops, loops and jumps with the transport, and step 1 falls on the downbeat of each bar. When the transport stops, any note still held gets its note-off.</p>
+  <p>GRID always follows the DAW: it starts, stops, loops and jumps with the transport, and step 1 falls on the downbeat of each bar. When the transport stops, any note still held gets its note-off.</p>
 
   <h3>Parameter locks (the LOCKS page)</h3>
   <p>A parameter lock gives <b>one step of one lane its own value</b>, instead of the knob's. Click <span class="key">LOCKS</span> under the display (top right) and the sequencer zone shows the lock page; <span class="key">STEPS</span> brings the step grid back. Both pages show the playing pattern.</p>
@@ -457,7 +473,7 @@
   <h3>Fill pattern (TR-808 style)</h3>
   <p>Like the fill-in on the original TR-808: one of your patterns plays <b>once</b> as a fill, then the pattern that was playing comes back on its own.</p>
   <ol class="steps">
-    <li><span class="mod">Shift</span>-click <span class="key">FILL</span>. Its LED <b>flashes</b>: TRoss Seq is waiting for you to pick the fill.</li>
+    <li><span class="mod">Shift</span>-click <span class="key">FILL</span>. Its LED <b>flashes</b>: GRID is waiting for you to pick the fill.</li>
     <li>Click the pattern button you want as the fill. Its LED blinks and the display shows <span class="lcd">PAT 1 &gt; FILL 5</span>.</li>
     <li>At the next step 1, the fill plays for one bar (its LENGTH); the display shows <span class="lcd">FILL 5</span>. Then the previous pattern carries on.</li>
   </ol>
@@ -547,8 +563,8 @@
 
   <section class="flow">
     <h2><span class="n">14</span>Saving and defaults</h2>
-    <p>Everything is saved with your DAW project: all 12 patterns with their flams, the playing slot, the drum map (and whether it was edited), every knob and switch, and the MIDI port. If the saved port isn't connected when the project opens, the status line says so, and TRoss Seq reconnects to a port with the same name when it's available.</p>
-    <p><b>PRESETS → Save map + MIDI port as default</b> stores your lane names, notes, channels, locks and port, and every new copy of TRoss Seq starts with them. Saved drum maps live in <code>Documents/TRoss Seq/Maps</code> and are shared by all your projects. The HELP setting is remembered for every copy of TRoss Seq.</p>
+    <p>Everything is saved with your DAW project: all 12 patterns with their flams, the playing slot, the drum map (and whether it was edited), every knob and switch, and the MIDI port. If the saved port isn't connected when the project opens, the status line says so, and GRID reconnects to a port with the same name when it's available.</p>
+    <p><b>PRESETS → Save map + MIDI port as default</b> stores your lane names, notes, channels, locks and port, and every new copy of GRID starts with them. Saved drum maps live in <code>Documents/Transistor Labs/GRID/Maps</code> and are shared by all your projects. The HELP setting is remembered for every copy of GRID.</p>
   </section>
 </section>
 
@@ -567,7 +583,7 @@
   <p class="dim" style="font-size:8pt">UVI Prime 8: notes from the Prime 8+ manual. Its pitched bass drum (C-1 to B0) and pattern keys (C3 to C4) aren't used.</p>
   <table class="maps"><tr><th>Lane</th><th colspan="3">Ableton Drum Rack (ch 1)</th></tr><tr><td>1</td><td>BD</td><td>36</td><td>C1</td></tr><tr><td>2</td><td>SD</td><td>38</td><td>D1</td></tr><tr><td>3</td><td>LT</td><td>41</td><td>F1</td></tr><tr><td>4</td><td>HT</td><td>48</td><td>C2</td></tr><tr><td>5</td><td>CP</td><td>39</td><td>D#1</td></tr><tr><td>6</td><td>CH</td><td>42</td><td>F#1</td></tr><tr><td>7</td><td>OH</td><td>46</td><td>A#1</td></tr><tr><td>8</td><td>CY</td><td>49</td><td>C#2</td></tr><tr><td>9</td><td>RS</td><td>37</td><td>C#1</td></tr><tr><td>10</td><td>MT</td><td>45</td><td>A1</td></tr><tr><td>11</td><td>RD</td><td>51</td><td>D#2</td></tr><tr><td>12</td><td>TOM</td><td>43</td><td>G1</td></tr><tr><td>13</td><td>PD HAT</td><td>44</td><td>G#1</td></tr></table>
   <p class="dim" style="font-size:8pt">Ableton Drum Rack: the 16 pads of a Drum Rack sit on C1 to D#2. The map follows the General MIDI layout most Ableton kits use. Pads E1 (40) and B1 (47) are left over: set a lane to them with NOTE or LEARN if your kit has a sound there. Each Ableton kit puts its own sounds on the pads, so rename lanes (Shift-click) to match yours.</p>
-  <p class="dim" style="font-size:8pt">AudioRealism ADM: put ADM in <b>Note mode</b> (its own sequencer off). Notes from the ADM manual's note-mode table, using the unaccented keys; TRoss Seq's accented steps (velocity above 100) play ADM's accents. Lane 13 triggers ADM's <b>PCF</b> (Pattern Controlled Fx); the randomiser leaves it alone.</p>
+  <p class="dim" style="font-size:8pt">AudioRealism ADM: put ADM in <b>Note mode</b> (its own sequencer off). Notes from the ADM manual's note-mode table, using the unaccented keys; GRID's accented steps (velocity above 100) play ADM's accents. Lane 13 triggers ADM's <b>PCF</b> (Pattern Controlled Fx); the randomiser leaves it alone.</p>
 
   <h3>Mouse and keyboard</h3>
   <div class="two">
@@ -596,7 +612,7 @@
     <tr><td>Red read-outs</td><td>Drag up / down</td></tr>
     <tr><td>EXPORT MIDI</td><td>Click: menu · Drag: clip</td></tr>
     <tr><td>HELP</td><td>Hover tips on / off</td></tr>
-    <tr><td>TRoss SEQ logo</td><td>Click: About + quick reference</td></tr>
+    <tr><td>GRID logo</td><td>Click: About + quick reference</td></tr>
   </table>
   </div>
 
@@ -612,15 +628,15 @@
     <tr><td>The drum box plays nothing</td><td>Is the song playing and RUN on? Does the MIDI OUT PORT status read CONNECTED? Do the lanes' CH match the channel the drum box listens on (often 10)? Are the notes right for your drum box (PRESETS, LEARN)? Is the lane muted, or is another lane soloed (S lit)? For a software plug-in, check the routing in section 3 for your DAW.</td></tr>
     <tr><td>Every note plays twice</td><td>Both outputs reach the same drum box. Turn HOST OUT off, or set MIDI OUT PORT to NONE.</td></tr>
     <tr><td>One sound doesn't trigger</td><td>That lane's note isn't what the drum box expects. Click LEARN on the lane and hit the pad on the drum box (if it sends MIDI), or look up the note in its manual.</td></tr>
-    <tr><td>Port shows COULDN'T OPEN (Windows)</td><td>Most Windows MIDI drivers let only one program use a port. Switch that port off in your DAW's MIDI settings, close other MIDI apps, then pick it again in TRoss Seq.</td></tr>
+    <tr><td>Port shows COULDN'T OPEN (Windows)</td><td>Most Windows MIDI drivers let only one program use a port. Switch that port off in your DAW's MIDI settings, close other MIDI apps, then pick it again in GRID.</td></tr>
     <tr><td>Port shows NOT CONNECTED</td><td>The port saved in the project isn't plugged in. Connect it and pick it again, or choose another.</td></tr>
     <tr><td>Drum box is early or late against the DAW</td><td>Adjust PORT DELAY until they line up: turn it right if the drum box is early, left (negative) if it's late.</td></tr>
     <tr><td>Drum box's tempo / effects don't follow</td><td>Switch CLOCK OUT on and set the drum box to sync to external MIDI clock.</td></tr>
     <tr><td>RANDOM doesn't change anything at once</td><td>While playing, the result waits for step 1; the display shows <span class="lcd">PAT 1 &gt; RND</span>. Check the lane isn't locked (padlock).</td></tr>
-    <tr><td>Keyboard doesn't play or record</td><td>Arm the TRoss Seq track (in Live you can also set its monitor to In). MIDI THRU must be on to pass it to the drum box; REC must be on and the song playing to record.</td></tr>
+    <tr><td>Keyboard doesn't play or record</td><td>Arm the GRID track (in Live you can also set its monitor to In). MIDI THRU must be on to pass it to the drum box; REC must be on and the song playing to record.</td></tr>
     <tr><td>The pop-up tips get in the way</td><td>Switch <b>HELP</b> off (top right). Knob values still show while you turn them.</td></tr>
     <tr><td>A flam doesn't sound like a flam</td><td>Some drum boxes cut a sound short when it retriggers quickly, or ignore low velocities. Try a longer FLAM time, a higher FLAM LVL, or raise VELOCITY.</td></tr>
-    <tr><td>TRoss Seq doesn't appear in the DAW</td><td>Rescan plug-ins (Live: Settings → Plug-Ins, Option-click Rescan on a Mac; Logic: Plug-in Manager; Bitwig: Settings → Locations, rescan). In Live check Audio Units / VST3 are switched on. On a Mac, check the installer actually ran (Privacy &amp; Security → Open Anyway).</td></tr>
+    <tr><td>GRID doesn't appear in the DAW</td><td>Rescan plug-ins (Live: Settings → Plug-Ins, Option-click Rescan on a Mac; Logic: Plug-in Manager; Bitwig: Settings → Locations, rescan). In Live check Audio Units / VST3 are switched on. On a Mac, check the installer actually ran (Privacy &amp; Security → Open Anyway).</td></tr>
   </table>
 </section>
 

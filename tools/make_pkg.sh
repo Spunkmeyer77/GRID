@@ -1,29 +1,29 @@
 #!/bin/bash
-# Builds dist/TRossSeq-<version>.pkg from an existing Release build.
+# Builds dist/GRID-<version>.pkg from an existing Release build.
 #
 #   ./tools/make_pkg.sh                       unsigned installer (free, recipients get a Gatekeeper warning)
 #
 #   DEV_ID_APP="Developer ID Application: Your Name (TEAMID)" \
 #   DEV_ID_INSTALLER="Developer ID Installer: Your Name (TEAMID)" \
-#   NOTARY_PROFILE="trossseq-notary" \
+#   NOTARY_PROFILE="grid-notary" \
 #   ./tools/make_pkg.sh                       signed + notarized (needs an Apple Developer account)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION=$(sed -nE 's/^project\(TRossSeq VERSION ([0-9.]+)\).*/\1/p' CMakeLists.txt)
-ART="build/TRossSeq_artefacts/Release"
+VERSION=$(sed -nE 's/^project\(GRID VERSION ([0-9.]+)\).*/\1/p' CMakeLists.txt)
+ART="build/GRID_artefacts/Release"
 OUT="dist"
 WORK="$OUT/work"
-ID="com.ticcoross.trossseq"
+ID="com.transistorlabs.grid"
 DEV_ID_APP="${DEV_ID_APP:-}"
 DEV_ID_INSTALLER="${DEV_ID_INSTALLER:-}"
 NOTARY_PROFILE="${NOTARY_PROFILE:-}"
 
-for f in "$ART/AU/TRoss Seq.component" "$ART/VST3/TRoss Seq.vst3"; do
+for f in "$ART/AU/GRID.component" "$ART/VST3/GRID.vst3"; do
     [ -e "$f" ] || { echo "Missing $f - run the Release build first."; exit 1; }
 done
 
-echo "==> Packaging TRoss Seq $VERSION"
+echo "==> Packaging GRID $VERSION"
 rm -rf "$OUT"
 mkdir -p "$WORK/resources"
 
@@ -31,7 +31,7 @@ mkdir -p "$WORK/resources"
 # The build adds files to the VST3 after linking (moduleinfo.json), which breaks the linker's
 # automatic signature; macOS then refuses to load it and hosts like Live skip the VST3.
 # Without a Developer ID they get an ad-hoc signature ("-"), which Macs accept for local plug-ins.
-for f in "$ART/AU/TRoss Seq.component" "$ART/VST3/TRoss Seq.vst3"; do
+for f in "$ART/AU/GRID.component" "$ART/VST3/GRID.vst3"; do
     if [ -n "$DEV_ID_APP" ]; then
         echo "==> Signing $(basename "$f") with $DEV_ID_APP"
         codesign --force --deep --options runtime --timestamp --sign "$DEV_ID_APP" "$f"
@@ -44,8 +44,8 @@ done
 
 # name | source | install folder | package id suffix
 stage() {
-    local name="$1" src="$2" dest="$3"
-    local root="$WORK/$name/root"
+    local name="$1" src="$2" dest="$3" old="$4"
+    local root="$WORK/$name/root" scripts="$WORK/$name/scripts"
     mkdir -p "$root$dest"
     ditto "$src" "$root$dest/$(basename "$src")"
 
@@ -53,18 +53,24 @@ stage() {
     pkgbuild --analyze --root "$root" "$WORK/$name.plist" >/dev/null
     plutil -replace 0.BundleIsRelocatable -bool NO "$WORK/$name.plist"
 
-    pkgbuild --root "$root" --component-plist "$WORK/$name.plist" \
+    # remove the copy installed under the old name (TRoss Seq, before it became GRID) so
+    # hosts don't see the same plug-in twice
+    mkdir -p "$scripts"
+    printf '#!/bin/sh\nrm -rf "%s/%s"\nexit 0\n' "$dest" "$old" > "$scripts/postinstall"
+    chmod +x "$scripts/postinstall"
+
+    pkgbuild --root "$root" --scripts "$scripts" --component-plist "$WORK/$name.plist" \
              --identifier "$ID.$name" --version "$VERSION" --install-location / \
              "$WORK/$name.pkg" >/dev/null
 }
 
-stage au   "$ART/AU/TRoss Seq.component"   "/Library/Audio/Plug-Ins/Components"
-stage vst3 "$ART/VST3/TRoss Seq.vst3"      "/Library/Audio/Plug-Ins/VST3"
+stage au   "$ART/AU/GRID.component"   "/Library/Audio/Plug-Ins/Components" "TRoss Seq.component"
+stage vst3 "$ART/VST3/GRID.vst3"      "/Library/Audio/Plug-Ins/VST3"       "TRoss Seq.vst3"
 
 cat > "$WORK/resources/welcome.html" <<EOF
 <html><body style="font-family:-apple-system,Helvetica;font-size:13px">
-<h2>TRoss Seq $VERSION</h2>
-<p>16-step MIDI drum sequencer &middot; Ticco Ross 2026</p>
+<h2>GRID $VERSION</h2>
+<p>16-step MIDI drum sequencer &middot; Transistor Labs 2026</p>
 <p>This installs the Audio Unit and the VST3 plug-in.
 Click <b>Customize</b> on the next screen to skip either of them.</p>
 <p>After installing, rescan plug-ins in your DAW
@@ -75,8 +81,8 @@ EOF
 cat > "$WORK/distribution.xml" <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-    <title>TRoss Seq $VERSION</title>
-    <organization>com.ticcoross</organization>
+    <title>GRID $VERSION</title>
+    <organization>com.transistorlabs</organization>
     <welcome file="welcome.html" mime-type="text/html"/>
     <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
@@ -84,10 +90,10 @@ cat > "$WORK/distribution.xml" <<EOF
         <line choice="au"/>
         <line choice="vst3"/>
     </choices-outline>
-    <choice id="au" title="Audio Unit" description="TRoss Seq.component for Logic, Ableton Live, GarageBand...">
+    <choice id="au" title="Audio Unit" description="GRID.component for Logic, Ableton Live, GarageBand...">
         <pkg-ref id="$ID.au"/>
     </choice>
-    <choice id="vst3" title="VST3" description="TRoss Seq.vst3 for VST3 hosts">
+    <choice id="vst3" title="VST3" description="GRID.vst3 for VST3 hosts">
         <pkg-ref id="$ID.vst3"/>
     </choice>
     <pkg-ref id="$ID.au"   version="$VERSION" onConclusion="none">au.pkg</pkg-ref>
@@ -95,7 +101,7 @@ cat > "$WORK/distribution.xml" <<EOF
 </installer-gui-script>
 EOF
 
-PKG="$OUT/TRossSeq-$VERSION.pkg"
+PKG="$OUT/GRID-$VERSION.pkg"
 SIGN_ARGS=()
 [ -n "$DEV_ID_INSTALLER" ] && SIGN_ARGS=(--sign "$DEV_ID_INSTALLER" --timestamp)
 

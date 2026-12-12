@@ -12,7 +12,7 @@ namespace trossseq
 class DirectMidiOut : private juce::Thread
 {
 public:
-    DirectMidiOut() : juce::Thread ("TRoss Seq MIDI out") {}
+    DirectMidiOut() : juce::Thread ("GRID MIDI out") {}
     ~DirectMidiOut() override { close(); }
 
     // ---- message thread

@@ -37,6 +37,35 @@ juce::Font font (float size, bool bold = false, float kerning = 0.0f)
     return juce::Font (juce::FontOptions (size, bold ? juce::Font::bold : juce::Font::plain)).withExtraKerningFactor (kerning);
 }
 
+// Transistor Labs logo (hexagon TR icon + wordmark), drawn in panel ink
+const juce::Drawable* brandLogo()
+{
+    static std::unique_ptr<juce::Drawable> d = juce::Drawable::createFromImageData (BinaryData::tl_logo_ink_svg,
+                                                                                   (size_t) BinaryData::tl_logo_ink_svgSize);
+    return d.get();
+}
+constexpr float kBrandAspect = 2650.0f / 436.0f;
+
+// GRID wordmark: a 2 x 2 block of orange pads, then the name
+float drawGridMark (juce::Graphics& g, float x, float bottom, float size)
+{
+    const float cell = size * 0.30f, gap = size * 0.08f;
+    const float top = bottom - size * 0.80f;
+    for (int i = 0; i < 4; ++i)
+    {
+        const bool lit = (i == 0 || i == 3);
+        g.setColour (lit ? col::orange : col::ink);
+        g.fillRoundedRectangle (x + (float) (i % 2) * (cell + gap), top + (float) (i / 2) * (cell + gap), cell, cell, cell * 0.18f);
+    }
+    const float tx = x + 2.0f * cell + gap + size * 0.22f;
+    auto f = font (size, true, 0.06f);
+    g.setFont (f);
+    g.setColour (col::ink);
+    const float w = juce::GlyphArrangement::getStringWidth (f, "GRID");
+    g.drawText ("GRID", juce::Rectangle<float> (tx, bottom - size * 1.15f, w + 6.0f, size * 1.15f), juce::Justification::bottomLeft);
+    return tx + w - x;
+}
+
 juce::Font mono (float size) { return juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), size, juce::Font::bold)); }
 
 void drawLed (juce::Graphics& g, juce::Point<float> c, float d, bool lit, juce::Colour on = col::ledOn)
@@ -630,11 +659,11 @@ void ExportKey::mouseDrag (const juce::MouseEvent& e)
     dragged = true; pressed = false; repaint();
     // write the playing pattern to a temporary file and hand it to the DAW as a file drag
     const int slot = proc.getCurrentSlot();
-    auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("TRossSeq");
+    auto dir = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("GRID");
     dir.createDirectory();
     const auto file = dir.getChildFile (MidiExport::fileName (slot));
     if (MidiExport::write (MidiExport::make (proc.patterns, proc.map, { slot }, exportSettings (proc),
-                                             "TRoss Seq Pattern " + juce::String (slot + 1)), file))
+                                             "GRID Pattern " + juce::String (slot + 1)), file))
         juce::DragAndDropContainer::performExternalDragDropOfFiles ({ file.getFullPathName() }, false, this);
 }
 
@@ -665,9 +694,9 @@ void ExportKey::showMenu()
                      {
                          if (safe == nullptr) return;
                          if (id == 1) safe->save ({ slot }, MidiExport::fileName (slot));
-                         if (id == 2) safe->save (filled, "TRoss Seq Patterns.mid");
+                         if (id == 2) safe->save (filled, "GRID Patterns.mid");
                          if (id == 3) safe->exportAllSeparate();
-                         if (id == 5) safe->save (chain, "TRoss Seq Chain.mid");
+                         if (id == 5) safe->save (chain, "GRID Chain.mid");
                      });
 }
 
@@ -680,7 +709,7 @@ static juce::File exportStartFolder()
 void ExportKey::save (std::vector<int> slots, const juce::String& fileName)
 {
     auto midi = MidiExport::make (proc.patterns, proc.map, slots, exportSettings (proc),
-                                  slots.size() == 1 ? "TRoss Seq Pattern " + juce::String (slots[0] + 1) : juce::String ("TRoss Seq Patterns"));
+                                  slots.size() == 1 ? "GRID Pattern " + juce::String (slots[0] + 1) : juce::String ("GRID Patterns"));
     chooser = std::make_unique<juce::FileChooser> ("Save as MIDI", exportStartFolder().getChildFile (fileName), "*.mid");
     chooser->launchAsync (juce::FileBrowserComponent::saveMode | juce::FileBrowserComponent::canSelectFiles
                           | juce::FileBrowserComponent::warnAboutOverwriting,
@@ -697,7 +726,7 @@ void ExportKey::exportAllSeparate()
     const auto s = exportSettings (proc);
     for (int slot : nonEmptySlots())
         files.push_back ({ MidiExport::fileName (slot),
-                           MidiExport::make (proc.patterns, proc.map, { slot }, s, "TRoss Seq Pattern " + juce::String (slot + 1)) });
+                           MidiExport::make (proc.patterns, proc.map, { slot }, s, "GRID Pattern " + juce::String (slot + 1)) });
     chooser = std::make_unique<juce::FileChooser> ("Choose a folder for the MIDI files", exportStartFolder());
     chooser->launchAsync (juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectDirectories,
                           [files] (const juce::FileChooser& fc)
@@ -919,7 +948,7 @@ TrossSeqEditor::TrossSeqEditor (TrossSeqProcessor& p)
     mapBtn.setTooltip ("Note maps for common drum machines, all tracks on one channel, save as default");
     content.addAndMakeVisible (mapBtn);
 
-    // HELP: the hover tips on/off (remembered for every TRoss Seq)
+    // HELP: the hover tips on/off (remembered for every GRID)
     helpBtn.getProperties().set ("style", "rubber");
     helpBtn.getProperties().set ("led", true);
     helpBtn.getProperties().set ("onColour", (juce::int64) juce::Colour (0xffdfe8d8).getARGB());
@@ -1284,7 +1313,7 @@ void TrossSeqEditor::saveMapAs()
                  {
                      if (safe == nullptr) return;
                      if (! safe->proc.saveMap (name))
-                         safe->confirm ("Couldn't save the map", "Check that Documents/TRoss Seq/Maps can be written to.", "OK", [] {});
+                         safe->confirm ("Couldn't save the map", "Check that Documents/Transistor Labs/GRID/Maps can be written to.", "OK", [] {});
                      safe->content.repaint (0, 0, kWidth, kTopH);
                  };
                  if (TrossSeqProcessor::mapExists (name))
@@ -1333,7 +1362,7 @@ AboutOverlay::AboutOverlay (TrossSeqProcessor& p) : proc (p)
     setWantsKeyboardFocus (true);
     setInterceptsMouseClicks (true, true);
     manualBtn.getProperties().set ("style", "key");
-    manualBtn.setTooltip ("Opens the TRoss Seq manual (PDF) that comes inside the plug-in");
+    manualBtn.setTooltip ("Opens the GRID manual (PDF) that comes inside the plug-in");
     manualBtn.onClick = [] { if (auto f = writeManual(); f.existsAsFile()) f.startAsProcess(); };
     addAndMakeVisible (manualBtn);
     contactLink.setFont (font (11.0f, true), false, juce::Justification::centredLeft);
@@ -1346,10 +1375,10 @@ juce::File AboutOverlay::writeManual()
 {
     // one file per version, in the temporary folder; written again only when it's missing or different
     auto f = juce::File::getSpecialLocation (juce::File::tempDirectory)
-                 .getChildFile ("TRoss Seq Manual " JucePlugin_VersionString ".pdf");
-    const auto size = (juce::int64) BinaryData::TRoss_Seq_Manual_pdfSize;
+                 .getChildFile ("GRID Manual " JucePlugin_VersionString ".pdf");
+    const auto size = (juce::int64) BinaryData::GRID_Manual_pdfSize;
     if (! f.existsAsFile() || f.getSize() != size)
-        if (! f.replaceWithData (BinaryData::TRoss_Seq_Manual_pdf, (size_t) size))
+        if (! f.replaceWithData (BinaryData::GRID_Manual_pdf, (size_t) size))
             return {};
     return f;
 }
@@ -1405,19 +1434,16 @@ void AboutOverlay::paint (juce::Graphics& g)
 
     // ---- About
     const float x0 = c.getX() + 26.0f;
-    auto logo = font (34.0f, true, -0.03f);
-    g.setFont (logo);
-    const float troW = juce::GlyphArrangement::getStringWidth (logo, "TRoss ");
-    g.setColour (col::ink);
-    g.drawText ("TRoss ", juce::Rectangle<float> (x0, c.getY() + 14.0f, troW + 4.0f, 40.0f), juce::Justification::bottomLeft);
-    g.setColour (col::orange);
-    g.drawText ("SEQ", juce::Rectangle<float> (x0 + troW, c.getY() + 14.0f, 120.0f, 40.0f), juce::Justification::bottomLeft);
+    const float markW = drawGridMark (g, x0, c.getY() + 50.0f, 34.0f);
+    juce::ignoreUnused (markW);
     g.setColour (juce::Colour (0xff3a3a3a));
     g.setFont (font (10.5f, false, 0.3f));
     g.drawText ("16-STEP MIDI DRUM SEQUENCER", juce::Rectangle<float> (x0, c.getY() + 58.0f, 400.0f, 14.0f), juce::Justification::centredLeft);
+    if (auto* d = brandLogo())
+        d->drawWithin (g, juce::Rectangle<float> (x0, c.getY() + 78.0f, 18.0f * kBrandAspect, 18.0f), juce::RectanglePlacement::xLeft, 1.0f);
     g.setFont (font (11.0f, true, 0.04f));
     g.setColour (col::printText);
-    g.drawText (juce::String (juce::CharPointer_UTF8 ("Made by Ticco Ross  \xc2\xb7  \xc2\xa9 2026")), juce::Rectangle<float> (x0, c.getY() + 78.0f, 400.0f, 16.0f), juce::Justification::centredLeft);
+    g.drawText (juce::String (juce::CharPointer_UTF8 ("\xc2\xa9 2026")), juce::Rectangle<float> (x0 + 18.0f * kBrandAspect + 10.0f, c.getY() + 78.0f, 120.0f, 18.0f), juce::Justification::centredLeft);
 
     const float rx = c.getRight() - 26.0f - 280.0f;
     auto infoLine = [&] (const juce::String& label, const juce::String& value, float y)
@@ -1526,21 +1552,19 @@ void TrossSeqEditor::paintPanel (juce::Graphics& g)
     }
 
     // header: name, subtitle, build version
-    g.setColour (col::ink);
-    auto logo = font (30.0f, true, -0.03f);
-    g.setFont (logo);
-    const float troW = juce::GlyphArrangement::getStringWidth (logo, "TRoss ");
-    g.drawText ("TRoss ", juce::Rectangle<float> ((float) kMargin, 12.0f, troW + 4.0f, 34.0f), juce::Justification::bottomLeft);
-    const float seqW = juce::GlyphArrangement::getStringWidth (logo, "SEQ");
-    g.setColour (col::orange);
-    g.drawText ("SEQ", juce::Rectangle<float> ((float) kMargin + troW, 12.0f, seqW + 4.0f, 34.0f), juce::Justification::bottomLeft);
+    const float markW = drawGridMark (g, (float) kMargin, 46.0f, 30.0f);
     g.setColour (juce::Colour (0xff3a3a3a));
     g.setFont (font (10.5f, false, 0.3f));
-    g.drawText ("16-STEP MIDI DRUM SEQUENCER", juce::Rectangle<float> ((float) kMargin + troW + seqW + 14.0f, 26.0f, 400.0f, 16.0f),
+    g.drawText ("16-STEP MIDI DRUM SEQUENCER", juce::Rectangle<float> ((float) kMargin + markW + 16.0f, 26.0f, 400.0f, 16.0f),
                 juce::Justification::bottomLeft);
+    // maker's plate: Transistor Labs logo between ROLL and HELP; build version at the far right
+    const float brandH = 20.0f, brandW = brandH * kBrandAspect;
+    const float brandX = (float) (kWidth - kMargin - 112) - 14.0f - brandW;
+    if (auto* d = brandLogo())
+        d->drawWithin (g, juce::Rectangle<float> (brandX, 24.0f, brandW, brandH), juce::RectanglePlacement::xRight, 1.0f);
     g.setColour (col::softText);
     g.setFont (font (10.0f, false, 0.2f));
-    g.drawText ("v" JucePlugin_VersionString, kWidth - kMargin - 200, 26, 200, 16, juce::Justification::bottomRight);
+    g.drawText ("v" JucePlugin_VersionString, kWidth - kMargin - 50, 26, 50, 16, juce::Justification::bottomRight);
     g.setColour (juce::Colour (0xff2b2b2b));
     g.fillRect (kMargin, 51, kWidth - 2 * kMargin, 2);
 
