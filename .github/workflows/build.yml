@@ -78,9 +78,9 @@ jobs:
           for f in "build/GRID_artefacts/Release/AU/GRID.component/Contents/MacOS/GRID" \
                    "build/GRID_artefacts/Release/VST3/GRID.vst3/Contents/MacOS/GRID"; do
             for a in arm64 x86_64; do
-              m=$(vtool -arch $a -show-build "$f" | awk '/minos/{print $2}')
+              m=$(vtool -arch $a -show-build "$f" | awk '$1=="minos"||$1=="version"{print $2; exit}')
               echo "$f [$a]: minimum macOS $m"
-              [ "${m%%.*}" -le 12 ] || { echo "::error::$f ($a) needs macOS $m"; exit 1; }
+              [ -n "$m" ] && [ "${m%%.*}" -le 12 ] || { echo "::error::$f ($a) needs macOS $m"; exit 1; }
             done
           done
       - name: Run plug-in tests (Linux)
